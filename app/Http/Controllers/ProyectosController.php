@@ -22,7 +22,7 @@ class ProyectosController extends Controller
      */
     public function create()
     {
-        //
+        return view("projects/new");
     }
 
     /**
@@ -30,7 +30,9 @@ class ProyectosController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        Proyectos::create($request->all());
+        return redirect('projects/')
+            ->with('success', 'Proyecto creado exitosamente.');
     }
 
     /**
@@ -44,9 +46,10 @@ class ProyectosController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Proyectos $proyectos)
+    public function edit($id)
     {
-        //
+        $proyecto = Proyectos::find($id);
+        return view('projects/edit', compact('proyecto'));
     }
 
     /**
